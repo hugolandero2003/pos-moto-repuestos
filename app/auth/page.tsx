@@ -16,16 +16,31 @@ export default function AuthPage() {
     e.preventDefault();
     setLoading(true);
 
-    if (isRegistering) {
-      const { error } = await supabase.auth.signUp({ email, password });
-      if (error) alert("Error al registrar: " + error.message);
-      else alert("¡Cuenta creada! Revisa tu email para confirmar.");
-    } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) alert("Error: " + error.message);
-      else router.push('/dashboard');
+    try {
+      if (isRegistering) {
+        const { error } = await supabase.auth.signUp({ email, password });
+        if (error) {
+          alert("Error al registrar: " + error.message);
+        } else {
+          alert("¡Cuenta creada! Revisa tu email para confirmar.");
+          setEmail('');
+          setPassword('');
+        }
+      } else {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) {
+          alert("Error de autenticación: " + error.message);
+        } else if (data.session) {
+          // Redireccionar al dashboard
+          router.push('/dashboard');
+        }
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Error desconocido';
+      alert("Error: " + message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (

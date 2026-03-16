@@ -19,7 +19,7 @@ export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Producto | null>(null);
   
-  // NUEVO ESTADO PARA EL BOTÓN FLOTANTE
+  // ESTADO PARA EL BOTÓN FLOTANTE
   const [isCartOpen, setIsCartOpen] = useState(false);
   
   const supabase = createClient();
@@ -56,7 +56,7 @@ export default function HomePage() {
   }, [searchTerm, productos]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
       {/* NAVBAR */}
       <nav className="bg-white/95 backdrop-blur-2xl sticky top-0 z-50 border-b border-slate-200/30 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 shadow-sm">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -68,7 +68,7 @@ export default function HomePage() {
             <div className="bg-blue-600 p-2 sm:p-2.5 rounded-lg sm:rounded-xl text-white shadow-lg shadow-blue-200">
               <Package size={18} className="sm:w-5 sm:h-5"/>
             </div>
-            <span className="font-black text-base sm:text-lg lg:text-xl italic tracking-tighter uppercase">
+            <span className="font-black text-base sm:text-lg lg:text-xl italic tracking-tighter uppercase text-slate-950">
               MOTO<span className="text-blue-600 not-italic">POS</span>
             </span>
           </motion.div>
@@ -84,12 +84,15 @@ export default function HomePage() {
                 <span className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 bg-red-500 text-white text-[7px] sm:text-[8px] font-black px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">{carrito.cantidad_items}</span>
               )}
             </button>
-            <Link href="/auth" className="group hidden sm:flex items-center gap-2 bg-slate-900 text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[9px] sm:text-[10px] font-black transition-all hover:bg-blue-600 active:scale-95 shadow-xl shadow-slate-200">
-              ADMIN <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform"/>
+            
+            {/* BOTÓN ADMIN MEJORADO PARA RESPONSIVE */}
+            <Link 
+              href="/auth" 
+              className="group flex items-center gap-1 sm:gap-2 bg-slate-950 text-white px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[8px] sm:text-[10px] font-black transition-all hover:bg-blue-600 active:scale-95 shadow-xl shadow-slate-200"
+            >
+              <span className="hidden xs:block">ADMIN</span>
+              <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform"/>
             </Link>
-            <button className="sm:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors">
-              <ArrowRight size={18} className="text-slate-600"/>
-            </button>
           </div>
         </div>
       </nav>
@@ -107,11 +110,11 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 bg-blue-50 text-blue-600 rounded-full text-[8px] sm:text-[9px] lg:text-[10px] font-black mb-3 sm:mb-4 tracking-widest uppercase">Repuestos Originales</span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-7xl font-black tracking-tighter italic mb-4 sm:mb-6 leading-[0.95] sm:leading-[0.9]">
+            <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 bg-blue-50 text-blue-700 rounded-full text-[8px] sm:text-[9px] lg:text-[10px] font-black mb-3 sm:mb-4 tracking-widest uppercase">Repuestos Originales</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-7xl font-black tracking-tighter italic mb-4 sm:mb-6 leading-[0.95] sm:leading-[0.9] text-slate-950">
               POTENCIA TU <span className="text-blue-600">MÁQUINA</span>
             </h1>
-            <p className="text-slate-500 font-medium max-w-lg mx-auto mb-6 sm:mb-10 lg:mb-12 text-xs sm:text-sm lg:text-base leading-relaxed px-2">
+            <p className="text-slate-600 font-medium max-w-lg mx-auto mb-6 sm:mb-10 lg:mb-12 text-xs sm:text-sm lg:text-base leading-relaxed px-2">
               El inventario más completo. Calidad garantizada para tu motor.
             </p>
           </motion.div>
@@ -121,7 +124,7 @@ export default function HomePage() {
             <input 
               type="text" 
               placeholder="Ej: Kit arrastre, Pistones, LEDs..." 
-              className="w-full pl-10 sm:pl-16 pr-4 sm:pr-6 py-4 sm:py-6 bg-white rounded-xl sm:rounded-[2.5rem] shadow-lg sm:shadow-2xl shadow-slate-200/40 outline-none focus:ring-4 focus:ring-blue-500/10 transition-all font-bold text-slate-700 placeholder:text-slate-300 text-xs sm:text-base border border-slate-100"
+              className="w-full pl-10 sm:pl-16 pr-4 sm:pr-6 py-4 sm:py-6 bg-white rounded-xl sm:rounded-[2.5rem] shadow-lg sm:shadow-2xl shadow-slate-200/40 outline-none focus:ring-4 focus:ring-blue-500/10 transition-all font-bold text-slate-800 placeholder:text-slate-300 text-xs sm:text-base border border-slate-100"
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
@@ -135,7 +138,7 @@ export default function HomePage() {
             {loading ? (
               <div className="col-span-full text-center py-12 sm:py-20">
                 <Loader2 className="animate-spin mx-auto text-blue-600 mb-3 sm:mb-4 w-8 h-8 sm:w-10 sm:h-10"/>
-                <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Sincronizando Stock...</p>
+                <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Sincronizando Stock...</p>
               </div>
             ) : filteredProductos.length > 0 ? (
               filteredProductos.map((producto) => (
@@ -146,7 +149,7 @@ export default function HomePage() {
                 />
               ))
             ) : (
-              <div className="col-span-full text-center py-12 sm:py-20 text-slate-400">
+              <div className="col-span-full text-center py-12 sm:py-20 text-slate-500">
                 <p className="text-sm">No hay productos disponibles</p>
               </div>
             )}
@@ -157,12 +160,12 @@ export default function HomePage() {
       {/* BOTÓN FLOTANTE DEL CARRITO */}
       <button 
         onClick={() => setIsCartOpen(true)}
-        className="fixed bottom-6 right-6 z-40 bg-slate-900 text-white p-4 sm:p-5 rounded-2xl shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center gap-3 border border-slate-800 group"
+        className="fixed bottom-6 right-6 z-40 bg-slate-950 text-white p-4 sm:p-5 rounded-2xl shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center gap-3 border border-slate-800 group"
       >
         <div className="relative">
           <ShoppingCart size={24} className="group-hover:rotate-12 transition-transform"/>
           {carrito.cantidad_items > 0 && (
-            <span className="absolute -top-3 -right-3 bg-blue-600 text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg border-2 border-slate-900">
+            <span className="absolute -top-3 -right-3 bg-blue-600 text-[10px] font-black px-2 py-0.5 rounded-full shadow-lg border-2 border-slate-950">
               {carrito.cantidad_items}
             </span>
           )}
@@ -189,7 +192,7 @@ export default function HomePage() {
               className="relative w-full max-w-md h-full bg-white shadow-2xl overflow-hidden flex flex-col"
             >
               <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
-                <h2 className="font-black italic uppercase text-xl">Tu <span className="text-blue-600">Pedido</span></h2>
+                <h2 className="font-black italic uppercase text-xl text-slate-950">Tu <span className="text-blue-600">Pedido</span></h2>
                 <button 
                   onClick={() => setIsCartOpen(false)}
                   className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-400 hover:text-red-500"
@@ -197,7 +200,7 @@ export default function HomePage() {
                   <X size={24}/>
                 </button>
               </div>
-              <div className="flex-1 overflow-y-auto p-4">
+              <div className="flex-1 overflow-y-auto p-4 bg-slate-50/50">
                 <CartSidebar />
               </div>
             </motion.div>
@@ -215,9 +218,9 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="text-center mb-8 sm:mb-12 lg:mb-16"
           >
-            <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 bg-purple-50 text-purple-600 rounded-full text-[8px] sm:text-[9px] lg:text-[10px] font-black mb-3 sm:mb-4 tracking-widest uppercase">Multimedia</span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tighter italic mb-3 sm:mb-4">Videos Promocionales</h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-xs sm:text-sm lg:text-base px-2">Conoce más sobre nuestros productos y tutoriales de instalación</p>
+            <span className="inline-block px-3 sm:px-4 py-1 sm:py-1.5 bg-purple-50 text-purple-700 rounded-full text-[8px] sm:text-[9px] lg:text-[10px] font-black mb-3 sm:mb-4 tracking-widest uppercase">Multimedia</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tighter italic mb-3 sm:mb-4 text-slate-950">Videos <span className="text-blue-600">Promocionales</span></h2>
+            <p className="text-slate-600 max-w-2xl mx-auto text-xs sm:text-sm lg:text-base px-2">Conoce más sobre nuestros productos y tutoriales de instalación</p>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
@@ -242,8 +245,8 @@ export default function HomePage() {
                 />
               </div>
               <div className="p-3 sm:p-4 bg-white">
-                <h3 className="font-black text-slate-900 text-xs sm:text-sm uppercase tracking-tight">Repuestos Originales</h3>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1">Conoce nuestra colección</p>
+                <h3 className="font-black text-slate-950 text-xs sm:text-sm uppercase tracking-tight">Repuestos <span className="text-blue-600">Originales</span></h3>
+                <p className="text-[10px] sm:text-[11px] text-slate-600 mt-1">Conoce nuestra colección</p>
               </div>
             </motion.div>
 
@@ -268,8 +271,8 @@ export default function HomePage() {
                 />
               </div>
               <div className="p-3 sm:p-4 bg-white">
-                <h3 className="font-black text-slate-900 text-xs sm:text-sm uppercase tracking-tight">Tutorial Instalación</h3>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1">Guía paso a paso</p>
+                <h3 className="font-black text-slate-950 text-xs sm:text-sm uppercase tracking-tight">Tutorial <span className="text-blue-600">Instalación</span></h3>
+                <p className="text-[10px] sm:text-[11px] text-slate-600 mt-1">Guía paso a paso</p>
               </div>
             </motion.div>
 
@@ -294,8 +297,8 @@ export default function HomePage() {
                 />
               </div>
               <div className="p-3 sm:p-4 bg-white">
-                <h3 className="font-black text-slate-900 text-xs sm:text-sm uppercase tracking-tight">Mantenimiento Básico</h3>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 mt-1">Consejos y mantenimiento</p>
+                <h3 className="font-black text-slate-950 text-xs sm:text-sm uppercase tracking-tight">Mantenimiento <span className="text-blue-600">Básico</span></h3>
+                <p className="text-[10px] sm:text-[11px] text-slate-600 mt-1">Consejos y mantenimiento</p>
               </div>
             </motion.div>
           </div>
@@ -324,7 +327,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/catalog"
-              className="inline-flex items-center justify-center gap-2 sm:gap-3 bg-white text-blue-600 px-5 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-black text-xs sm:text-sm lg:text-base uppercase tracking-widest shadow-lg sm:shadow-2xl shadow-blue-900/30 hover:bg-blue-50 hover:scale-105 active:scale-95 transition-all"
+              className="inline-flex items-center justify-center gap-2 sm:gap-3 bg-white text-blue-700 px-5 sm:px-8 lg:px-10 py-3 sm:py-4 lg:py-5 rounded-xl sm:rounded-2xl font-black text-xs sm:text-sm lg:text-base uppercase tracking-widest shadow-lg sm:shadow-2xl shadow-blue-900/30 hover:bg-blue-50 hover:scale-105 active:scale-95 transition-all"
             >
               <Package size={18} className="sm:w-5 sm:h-5 lg:w-6 lg:h-6"/> Ver Catálogo
             </Link>
@@ -340,7 +343,7 @@ export default function HomePage() {
               initial={{ opacity: 0 }} 
               animate={{ opacity: 1 }} 
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-slate-900/60 backdrop-blur-md" 
+              className="absolute inset-0 bg-slate-950/70 backdrop-blur-md" 
               onClick={() => setSelectedProduct(null)} 
             />
             <motion.div 
@@ -369,15 +372,15 @@ export default function HomePage() {
                 )}
               </div>
               
-              <h2 className="text-3xl font-black text-slate-900 italic uppercase mb-4 tracking-tighter">{selectedProduct.nombre}</h2>
-              <p className="text-slate-400 text-sm mb-10 leading-relaxed italic border-l-4 border-slate-100 pl-4">
+              <h2 className="text-3xl font-black text-slate-950 italic uppercase mb-4 tracking-tighter">{selectedProduct.nombre}</h2>
+              <p className="text-slate-500 text-sm mb-10 leading-relaxed italic border-l-4 border-slate-100 pl-4 bg-slate-50/50 py-3 rounded-r-lg">
                 "{selectedProduct.descripcion || 'Repuesto de alta calidad para tu motocicleta'}"
               </p>
               
               <div className="flex items-center justify-between gap-4">
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-black text-slate-300 uppercase">Precio</span>
-                  <p className="text-4xl font-black text-slate-900 tracking-tighter">
+                  <span className="text-[10px] font-black text-slate-400 uppercase">Precio</span>
+                  <p className="text-4xl font-black text-slate-950 tracking-tighter">
                     ${Number(selectedProduct.precio_venta).toLocaleString('es-CO')}
                   </p>
                 </div>

@@ -47,12 +47,12 @@ export default function CheckoutPage() {
           <h1 className="text-3xl font-black text-slate-900 mb-2 italic tracking-tighter">Finalizar Compra</h1>
           <p className="text-slate-500 mb-8">Completa tu información para procesar la venta</p>
 
-          <CheckoutForm clientes={clientes} />
+          <CheckoutForm/>
 
           <div className="mt-8 pt-6 border-t border-slate-200">
             <p className="text-slate-500 text-sm mb-4">¿Prefieres contactarnos por WhatsApp?</p>
             <a 
-              href="https://wa.me/573000000000?text=Hola%20MotoPOS%2C%20me%20interesa%20realizar%20una%20compra"
+              href="https://wa.me/573156622814?text=Hola%20MotoPOS%2C%20me%20interesa%20realizar%20una%20compra"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl font-black transition-all active:scale-95 shadow-lg shadow-green-200"

@@ -61,7 +61,7 @@ export default function AuthPage() {
               <Package className="text-white" size={28} />
             </div>
             <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tighter italic">
-              MOTO<span className="text-blue-600 not-italic">POS</span>
+              KILLA<span className="text-blue-600 not-italic">MOTORS</span>
             </h1>
             <p className="text-slate-400 text-[10px] md:text-xs mt-2 font-black uppercase tracking-[0.2em]">
               {isRegistering ? 'Registro de cuenta' : 'Acceso Administrador'}

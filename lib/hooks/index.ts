@@ -238,6 +238,23 @@ export const useClientes = () => {
     }
   }, [supabase]);
 
+  const eliminarCliente = useCallback(async (id: string) => {
+    try {
+      const { error: err } = await supabase
+        .from('clientes')
+        .delete()
+        .eq('id', id);
+      
+      if (err) throw err;
+      setClientes(prev => prev.filter(c => c.id !== id));
+      return { success: true };
+    } catch (e) {
+      const message = e instanceof Error ? e.message : 'Error al eliminar cliente';
+      setError(message);
+      return { success: false, error: message };
+    }
+  }, [supabase]);
+
   useEffect(() => {
     fetchClientes();
   }, [fetchClientes]);
@@ -249,5 +266,6 @@ export const useClientes = () => {
     fetchClientes,
     crearCliente,
     actualizarCliente,
+    eliminarCliente,
   };
 };

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MotoPOS - Sistema POS para Repuestos de Motos",
-  description: "Sistema POS moderno para gestión de inventario y ventas de repuestos de motocicletas",
-  keywords: "POS, repuestos, motos, sistema de ventas, inventario",
+  title: 'Killa Motors | Repuestos de Alto Rendimiento',
+  description: 'La tienda de repuestos más completa de Barranquilla.',
+  keywords: "POS, repuestos, motos, sistema de ventas, inventario, killa, moto, motors,",
 };
 
 export default function RootLayout({

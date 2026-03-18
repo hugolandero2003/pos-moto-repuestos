@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
   const pathname = usePathname();
   const [isHovered, setIsHovered] = useState(false);
   const phoneNumber = '573156622814'; 
-  const message = 'Hola MotoPOS, me interesa realizar una compra';
+  const message = 'Hola KILLA MOTORS, me interesa realizar una compra';
 
   // VALIDACIÓN REFORZADA:
   // Detecta /admin, /admin/ventas, /dashboard, etc.

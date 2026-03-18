@@ -87,8 +87,8 @@ export default function HomePage() {
   }, [searchTerm, productos]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* NAVBAR: Azul Cobalto Profundo */}
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+      {/* NAVBAR */}
       <nav className="bg-blue-950 sticky top-0 z-50 border-b border-blue-900 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 shadow-2xl">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <motion.div 
@@ -126,7 +126,7 @@ export default function HomePage() {
         </div>
       </nav>
 
-      {/* HERO SECTION: Gradiente Tech */}
+      {/* HERO SECTION */}
       <header className="relative py-16 sm:py-20 lg:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30">
           <div className="absolute top-10 left-10 w-96 h-96 bg-blue-500 rounded-full blur-[120px]" />
@@ -156,8 +156,8 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* GRID DE PRODUCTOS: Limpio */}
-      <main className="max-w-7xl mx-auto px-4 py-12 lg:py-20">
+      {/* GRID DE PRODUCTOS */}
+      <main className="max-w-7xl mx-auto px-4 py-12 lg:py-20 flex-1">
         <div className="flex items-center gap-4 mb-10">
           <div className="h-px flex-1 bg-slate-200" />
           <h2 className="text-xs font-black uppercase tracking-[0.3em] text-slate-400">Catálogo Disponible</h2>
@@ -184,7 +184,7 @@ export default function HomePage() {
         </div>
       </main>
 
-      {/* REGISTRO DE CLIENTE: Fondo Slate */}
+      {/* REGISTRO DE CLIENTE */}
       <section className="py-24 px-4 bg-slate-950">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="bg-slate-900 rounded-[3rem] p-8 sm:p-16 shadow-3xl relative overflow-hidden border border-slate-800">
@@ -212,7 +212,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA CATÁLOGO: El Azul Cobalto Definitivo */}
+      {/* CTA CATÁLOGO */}
       <section className="py-24 px-4 bg-blue-950 text-center text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none" 
              style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #2563eb 1px, transparent 0)', backgroundSize: '40px 40px' }} />
@@ -234,6 +234,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FOOTER - DESARROLLADO POR HALM */}
+      <footer className="bg-slate-950 py-8 border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-500">
+            © {new Date().getFullYear()} KILLA MOTORS • <span className="text-blue-500">Desarrollado por HALM</span>
+          </p>
+        </div>
+      </footer>
+
       {/* SIDEBAR DEL CARRITO */}
       <AnimatePresence>
         {isCartOpen && (
@@ -245,6 +254,66 @@ export default function HomePage() {
                 <button onClick={() => setIsCartOpen(false)} className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-400"><X size={28}/></button>
               </div>
               <div className="flex-1 overflow-y-auto p-6"><CartSidebar /></div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL DE DETALLES */}
+      <AnimatePresence>
+        {selectedProduct && (
+          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+            <motion.div 
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} 
+              onClick={() => setSelectedProduct(null)} 
+              className="absolute inset-0 bg-slate-950/90 backdrop-blur-md" 
+            />
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
+              className="relative bg-white w-full max-w-3xl rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col md:flex-row"
+            >
+              <button onClick={() => setSelectedProduct(null)} className="absolute top-6 right-6 z-20 p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-400 transition-colors">
+                <X size={24} />
+              </button>
+              
+              <div className="w-full md:w-1/2 bg-slate-100 flex items-center justify-center p-4 min-h-[300px]">
+                {(selectedProduct as any).imagen_url ? (
+                  <img 
+                    src={(selectedProduct as any).imagen_url} 
+                    alt={selectedProduct.nombre} 
+                    className="w-full h-full object-contain max-h-[400px]"
+                  />
+                ) : (
+                  <Package size={100} className="text-slate-300" />
+                )}
+              </div>
+
+              <div className="p-8 md:p-12 flex-1 flex flex-col">
+                <h2 className="text-3xl font-black italic uppercase text-slate-950 mb-4">{selectedProduct.nombre}</h2>
+                <p className="text-slate-500 text-sm mb-8 leading-relaxed">
+                  {selectedProduct.descripcion || 'Sin descripción disponible.'}
+                </p>
+                
+                <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between mb-8">
+                  <div>
+                    <p className="text-[10px] font-black text-slate-400 uppercase">Precio</p>
+                    <p className="text-3xl font-black text-blue-600">
+                      ${((selectedProduct as any).precio || 0).toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] font-black text-slate-400 uppercase">Stock</p>
+                    <p className="text-sm font-bold text-slate-950">{selectedProduct.stock} uds</p>
+                  </div>
+                </div>
+
+                <button 
+                  onClick={() => { setSelectedProduct(null); setIsCartOpen(true); }}
+                  className="w-full bg-blue-600 text-white py-5 rounded-2xl font-black uppercase text-xs hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20"
+                >
+                  Añadir al Carrito
+                </button>
+              </div>
             </motion.div>
           </div>
         )}
